@@ -1,0 +1,161 @@
+{
+  "name": "Workflow_1",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "32b4795f-b37c-4baf-a5fd-eb47e17642d4",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f5acb98c-d69a-4271-9b92-c2568171e3ca",
+              "name": "produkt",
+              "value": "Bluetooth Lautsprecher",
+              "type": "string"
+            },
+            {
+              "id": "fc28eadb-e482-41ff-a4a7-43a0f2ee8981",
+              "name": "zielgruppe",
+              "value": "Technofans",
+              "type": "string"
+            },
+            {
+              "id": "1cdd40af-929e-40c0-955a-e95a23ae3431",
+              "name": "besonderheit",
+              "value": "starker Bass und Akkulaufzeit",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e81f4d2d-b0c8-44c6-b939-aa1ea88bb536",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Schreibe eine kurze professionelle Produktbeschreibung für folgendes Produkt:\nProdukt: {{ $json.produkt }}\nZielgruppe:{{ $json.zielgruppe }}\nbesonderheit: {{ $json.besonderheit }}\nDer Text soll verkaufsstark, aber nicht übertrieben klingen."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "c83df25b-5096-4537-821c-10ca19d13fa3",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "nD3zDWthH05QEts3",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "629ea1b4-3514-4ace-8c9f-f6178db898a8",
+              "name": "produkt",
+              "value": "={{ $('Edit Fields').item.json.produkt }}",
+              "type": "string"
+            },
+            {
+              "id": "59835adc-c97f-4b11-8c8b-0c3372eeb75a",
+              "name": "ki_text",
+              "value": "={{ $json.output[0].content[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        768,
+        0
+      ],
+      "id": "8344b543-8a61-45af-804e-0e04954830b3",
+      "name": "Edit Fields1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ca25052b-275c-497a-841e-bf341838ac49",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "70a4abcf332a06879d53d0e4a3c8bbaea9601889cf051e97fd100003c40f2d62"
+  },
+  "id": "yoUIE6cC0zXWRLST",
+  "tags": []
+}
